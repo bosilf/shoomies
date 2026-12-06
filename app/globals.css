@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+.heading {
+  @apply text-black font-nanum text-3xl;
+}
+
+.form-input {
+  @apply bg-[#F2F2F2] font-afacad rounded-2xl p-3 text-black w-full;
+}
+
+.form-label {
+  @apply after:ml-1 after:content-['*'] after:text-red-500 peer-focus:after:text-red-500/90 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 px-1 text-gray-500 transition-all peer-focus:top-2 peer-focus:text-sm peer-focus:text-gray-500/70 peer-not-placeholder-shown:top-2 peer-not-placeholder-shown:text-sm peer-not-placeholder-shown:text-gray-500/30 peer-not-placeholder-shown:after:text-red-500/30;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -10,6 +22,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-nanum: var(--font-nanum-pen);
+  --font-afacad: var(--font-afacad-flux);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +36,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Nanum Pen Script", Helvetica, sans-serif;
 }
