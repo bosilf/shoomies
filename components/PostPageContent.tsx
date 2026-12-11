@@ -63,7 +63,11 @@ export default async function PostPageContent({
         commentCount={comments.length}
         editHref={`/${data.slug ?? slug}/edit`}
       />
-      <SavePostButton postId={data.id} />
+      <SavePostButton post={{
+        id: data.id,
+        title: data.title ?? "Untitled post",
+        href: `/${postPath}`,
+      }} />
       <Comment
         isLoggedIn={Boolean(user)}
         postId={data.id}

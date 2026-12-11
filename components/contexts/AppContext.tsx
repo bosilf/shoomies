@@ -16,12 +16,14 @@ type AppUser = {
   username: string | null;
 };
 
+type SavedPost = { id: string; title: string; href: string };
+
 type AppContextValue = {
   user: AppUser | null;
   favoriteCategory: PostCategory;
   setFavoriteCategory: Dispatch<SetStateAction<PostCategory>>;
-  savedPostIds: ReadonlySet<string>;
-  toggleSavedPost: (postId: string) => void;
+  savedPosts: SavedPost[];
+  toggleSavedPost: (post: SavedPost) => void;
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -35,22 +37,21 @@ export function AppContextProvider({
 }) {
   const [favoriteCategory, setFavoriteCategory] =
     useState<PostCategory>("general");
-  const [savedPostIds, setSavedPostIds] = useState<Set<string>>(() => new Set());
+  const [savedPosts, setSavedPosts] = useState<SavedPost[]>([]);
 
-  function toggleSavedPost(postId: string) {
+  function toggleSavedPost(post: SavedPost) {
     if (!user) return;
 
-    setSavedPostIds((previous) => {
-      const next = new Set(previous);
-      if (next.has(postId)) next.delete(postId);
-      else next.add(postId);
-      return next;
-    });
+    setSavedPosts((previous) =>
+      previous.some((saved) => saved.id === post.id)
+        ? previous.filter((saved) => saved.id !== post.id)
+        : [...previous, post],
+    );
   }
 
   return (
     <AppContext.Provider
-      value={{ user, favoriteCategory, setFavoriteCategory, savedPostIds, toggleSavedPost }}
+      value={{ user, favoriteCategory, setFavoriteCategory, savedPosts, toggleSavedPost }}
     >
       {children}
     </AppContext.Provider>
