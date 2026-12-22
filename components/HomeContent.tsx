@@ -60,12 +60,14 @@ export default function HomeContent({
           </select>
         </section>
       )}
+      <div className="max-w-150 m-auto">
 
       {user ? (
         <CategoryFeed key={favoriteCategory} category={favoriteCategory} />
       ) : (
         <PostFeed posts={posts} error={loadError} />
       )}
+      </div>
     </main>
   );
 }
